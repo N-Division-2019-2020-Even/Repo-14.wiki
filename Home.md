@@ -6,4 +6,3 @@
 
 ![](https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQ1-WkkErwODuhJgWrhedWdZ2xoRJcmoA8kqf_uQE-TuV-Xahf_)
 ***
-``
