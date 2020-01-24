@@ -11,4 +11,4 @@
 |SANKET|1437|
 
 ***
-![Automatic winding machine](https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQeGcCHqH6nsGHxpCypUrKiXezhDnlYk58_2SgAyJNhrXPyDPkK)
+![toroidal winding machine](https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQ4vgxSupwHGUMUds7jzprGBhoR7ivMiuVFb75KuVFt4plv32dp)
