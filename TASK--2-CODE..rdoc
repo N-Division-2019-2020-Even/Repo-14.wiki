@@ -1,0 +1,65 @@
+ARDUINO CODE:
+
+#define button_pin 4                            //Defining PushButton pin to Arduino pin 4.
+
+#define motor_pin1 7                           //Defining Motor pins to Arduino pins 7 and 8.
+
+#define motor_pin2 8                                      
+
+void setup()
+{
+  pinMode(motor_pin1, OUTPUT);                            //Initializing Motor pins as OUTPUT.
+  pinMode(motor_pin1, OUTPUT);
+  pinMode(button_pin, INPUT);                             //Initializing PushButton pin as INPUT.
+}
+
+int count()
+{
+  int required_revs = 0, time_elapsed = 0;                //Declaring variables for required revolutions and time elapsed between two consecutive button presses.
+  do
+  {
+    if (digitalRead(button_pin) == HIGH)                  
+    {
+      required_revs++;                                    //Increment the required_revs variable if the button is pressed.
+    }
+    else
+    {
+      for (time_elapsed = 0; ; time_elapsed++)            //Counts the time elapsed until button is agaon pressed.
+      {
+        if (digitalRead(button_pin) == HIGH)
+        {
+          required_revs++;                                //Increments required_revs as button is again pressed.
+          break;                                          //Comes out of the loop.
+        }
+      }
+    }
+  } while (time_elapsed < 1000);                          //Checks if the time duration between two presses is less than 1000 millisecond.
+  return required_revs;                                   //Returns the required revolutions back to the loop() function.
+}
+
+void loop()
+{
+  int required_revs = 0;
+  int init = digitalRead(button_pin);                     
+  if (init == HIGH)                                       //Checks for confirmation for entering required revolutions.
+  {
+    required_revs = count();                              //Calls the count() function to calculate the required number of revolutions.
+  }
+
+  rotate(required_revs);                                  //Calls the rotate() function to give command to the motor to rotate.
+}
+
+void rotate(int required_revs)
+{
+  for (int i = 0; i <= required_revs; i++)                
+  {                                                       //The motor is rotated in one direction until the number of required revolutions get completed.
+    digitalWrite(motor_pin1, HIGH);                      
+    digitalWrite(motor_pin2, LOW);                       
+  }                                                       
+  digitalWrite(motor_pin1, LOW);                          //The motor is stopped.
+  digitalWrite(motor_pin2, LOW);
+
+  return;                                                 //Returns back to the loop() function.
+}
+
+***
